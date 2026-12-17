@@ -1,68 +1,76 @@
 # Hi there, I'm Lokesh Gundoju
 
-### Electronics & Communication Engineering | Computational Lithography | Machine Learning for Semiconductors
+### Electronics & Communication Engineering | Semiconductor Fabrication & Lithography
 
-I am an Electronics & Communication Engineering student specializing in Computational Lithography and Machine Learning for Advanced Semiconductor Manufacturing. I am experienced in the numerical modeling of sub-wavelength fabrication processes, device physics simulation, and real-time statistical process control (SPC) for wafer yield optimization.
-
----
-
-##  Tech Stack & Tools
-
-**Semiconductor & Hardware:**
-![Computational Lithography](https://img.shields.io/badge/-Computational_Lithography-05122A?style=flat) ![PCB Design](https://img.shields.io/badge/-PCB_Design-05122A?style=flat) ![Device Physics](https://img.shields.io/badge/-Device_Physics-05122A?style=flat)
-
-**AI & Machine Learning:**
-![Machine Learning](https://img.shields.io/badge/-Machine_Learning-05122A?style=flat&logo=scikit-learn) ![TinyML](https://img.shields.io/badge/-TinyML-05122A?style=flat) ![Computer Vision](https://img.shields.io/badge/-Computer_Vision-05122A?style=flat)
-
-**Programming & Frameworks:**
-![Python](https://img.shields.io/badge/-Python-3776AB?style=flat&logo=python&logoColor=white) ![FastAPI](https://img.shields.io/badge/-FastAPI-009688?style=flat&logo=fastapi&logoColor=white)
+B.Tech student in Electronics and Communication Engineering (expected April 2027, CGPA 8.5/10), focused on semiconductor fabrication and lithography. I build process and lithography simulators and drift-detection analytics. Since December 2026 most of my cleanroom work at CASEST and CFN, University of Hyderabad, has been lithography: resist coating, mask exposure, development and inspection. My work so far is simulation, analysis and three preprints; the cleanroom work is where I am adding hands-on process experience.
 
 ---
 
-##  Featured Projects
+## Projects
 
-### AttoFab: Computational Lithography & Fabrication Simulator
-* Engineered an open-source, Python-based computational simulation engine targeting sub-wavelength fabrication and pattern transfer profile validation.
-* Implemented numerical modeling of the Rayleigh Criterion for resolution limits to optimize the k1 process factor for sub-7nm process development.
-* Simulated etching dynamics and photoresist exposure under 13.5nm Extreme Ultraviolet (EUV) and 193nm immersion conditions to match industry-standard benchmarks.
+### AttoFab: open-source semiconductor process simulator
+* Written in Rust (egui, wgpu). Simulates fabrication as a seven-stage recipe on a sparse voxel octree, with GDSII mask input and a 3D viewport. All 1,011 tests pass.
+* Open validation items, tracked in writing: implant dose conservation and diffusion-oxidation coupling. Not yet checked against wafer data.
 
-### Statistical Process Control (SPC): Wafer Yield Analytics
-* Developed a real-time yield excursion platform to reduce defective starts by 20-40% using time-series analytics on production wafer lots.
-* Designed baseline-calibrated EWMA and CUSUM control charts generating immediate alarms with a 90% detection rate and a 5% false-alarm rate.
-* Shortened root-cause analysis lag to 2 hours, helping process engineers catch drifts before yield crashes occur.
+### Wafer Process Monitoring & Yield Analytics
+* EWMA and CUSUM control charts with model-based anomaly detection. Separated real drift from false alarms on test datasets. SECOM sensors are anonymised, so excursions were traced to sensors, not to process steps.
+* SECOM benchmark: 1,567 runs, 104 failures, ensemble ROC-AUC 0.95. SHAP ranked the sensors driving failure. This is a dataset result, not production-fab performance.
 
-### SECOM Sensor Processing: Yield Optimization & ML
-* Achieved 90% accuracy in semiconductor wafer defect classification to prevent process drift on 1,567 manufacturing runs.
-* Optimized 8 ensemble machine learning models using stratified cross-validation to manage high-dimensional and imbalanced sensor arrays.
-* Obtained a 95% ROC-AUC and 95% precision, providing a structured data-driven approach to yield management.
+### AttoSpike: neuromorphic RTL and device-physics prototype
+* Leaky-integrate-and-fire neuron, STDP crossbar and AER router (Verilog), checked against cycle-accurate Python models across 11 testbenches, 40 seeds and 104 configurations. All 23 deliberately broken variants were caught.
 
-### AttoSense: Multimodal Intent Classifier
-* Accomplished production-ready NLU for intent analysis as measured by successful zero-shot discovery and multimodal auditing.
-* Architected a FastAPI microservice utilizing Groq Whisper (Audio) and Llama-3.2-Vision (Image).
-
-### CAPHA: Embedded IoT & TinyML Inference Engine
-* Designed an autonomous, real-time inference framework for low-power microcontrollers featuring proactive anomaly detection.
-* Integrated TinyML models onto IoT edge devices, enabling autonomous hardware decisions and low-latency local processing.
-* Maintained a minimal RAM/Flash footprint to run high-fidelity signal analysis without external cloud reliance.
+### Silicon Grove: process-to-device modeling concept
+* Research scaffold linking simple process and device physics models in one differentiable workflow. TCAD and experimental validation are still missing.
 
 ---
 
-##  Experience
+## Experience
 
-* **AI & ML Intern @ Infosys Springboard:** Served as a Project Associate in the NLU Bot Trainer program, training and optimizing data pipelines for industrial intent classification.
-* **Embedded & IoT Intern @ Uni Convergence Technologies:** Architected the CAPHA embedded system, deploying machine learning algorithms to anticipate user requirements.
-* **Product Intern @ Sri Nikhil Krishna Solutions (SNKS):** Conducted high-precision electrical characterization and functional quality control procedures for optoelectronic PCB assemblies.
+* **Semiconductor Fabrication Intern, CASEST and CFN, University of Hyderabad (Dec 2026 - Mar 2027):** Run supervised lithography steps: resist spin coating, mask alignment and exposure, wet-bench development and cleaning, and optical inspection of patterned dies. Also supervised steps on e-beam evaporation, plasma processing, rapid thermal annealing and wire bonding. Record process parameters and measurements for every run and compare each result with its expected process window.
+* **UAV and Drone Development Intern, Trontech Labs (May 2026 - Jun 2026):** Built, tuned and flight-tested UAV platforms, and fixed hardware and controller-tuning faults found in test flights.
+* **AI and ML Intern, Infosys Springboard (Feb 2026 - Apr 2026):** Improved data pipelines and label quality for an industrial intent-classification program and built AttoSense, a multimodal intent classifier.
+* **Embedded and IoT Intern, Uni Convergence Technologies (May 2025 - Jun 2025):** Built CAPHA, a home automation system that runs TinyML anomaly detection on low-power microcontrollers.
+* **Product Operations Intern, Sri Nikhil Krishna Solutions (Nov 2023 - May 2024):** Ran electrical characterization and functional checks on optoelectronic PCB assemblies in production batches. Kept test and inspection records and worked with the assembly and quality teams to close repeated defects.
 
 ---
 
-##  GitHub Stats
+## Publications
+
+None peer reviewed.
+
+* Analytical Redundancy for False Alarm Suppression in Edge-based Semiconductor Process Control. SSRN preprint, 2026. [DOI 10.2139/ssrn.7211483](https://doi.org/10.2139/ssrn.7211483)
+* Unitary Mamba: A Phase-Noise-Aware State-Space Attention Demodulator for Sub-THz Links. Zenodo preprint, 2026. [DOI 10.5281/zenodo.22918829](https://doi.org/10.5281/zenodo.22918829)
+* Early Warning System for At-Risk Students using SHAP values and OULAD dataset. EdArXiv preprint, 2026. [DOI 10.35542/osf.io/ga46q_v1](https://doi.org/10.35542/osf.io/ga46q_v1)
+* Risk Factors and Their SHAP Values (Week-2 Time Frame). IEEE DataPort dataset, 2025. [DOI 10.21227/SVQF-PN8](https://doi.org/10.21227/SVQF-PN8)
+
+---
+
+## Training
+
+* SPARC NanoX, IIT Hyderabad, Phase 1 (2026)
+* Semiconductor Nanofabrication Summer School, CeNSE, IISc Bengaluru (2026)
+* Semiconductor Fabrication 101, Purdue University, UT Austin and Intel (2025)
+* Nanotechnology: A Maker's Course, Duke University, NC State and UNC (RTNN), Coursera (2024)
+* Six Sigma White Belt (2025)
+
+---
+
+## Education
+
+* **B.Tech, Electronics and Communication Engineering**, University College of Engineering, Adikavi Nannaya University (AKNU). Expected April 2027. CGPA 8.5/10.
+* **Diploma, Electronics and Communication Engineering**, Government Polytechnic, Anaparthi (SBTET, AP). May 2024. 87.58%, First Class with Distinction.
+
+---
+
+## GitHub Stats
 
 ![Lokesh's GitHub stats](https://github-readme-stats.vercel.app/api?username=LKSH-GNDJ&show_icons=true&theme=radium)
 ![Top Langs](https://github-readme-stats.vercel.app/api/top-langs/?username=LKSH-GNDJ&layout=compact&theme=radium)
 
-
 ---
 
-##  Let's Connect
+## Let's Connect
+* **Website:** [lokeshgundoju.github.io](https://lokeshgundoju.github.io)
 * **LinkedIn:** [LinkedIn Profile](https://www.linkedin.com/in/lokesh-gundoju/)
 * **GitHub:** [GitHub Profile](https://github.com/LKSH-GNDJ/)
+* **ORCID:** [0009-0004-6582-6644](https://orcid.org/0009-0004-6582-6644)
